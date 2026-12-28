@@ -1,0 +1,328 @@
+/* ============================================================
+   SHOP2 · 雅仕风格主题（参考 moban8219：Inter + Maven Pro / 橙红 #EF6440）
+   ============================================================ */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Inter-latin-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Maven Pro';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/MavenPro-latin.woff2') format('woff2');
+}
+
+:root {
+  --brand: #EF6440;
+  --brand-dark: #d8502f;
+  --ink: #0F0F0F;
+  --ink-2: #1F1F1F;
+  --muted: #808080;
+  --line: #e9e9e9;
+  --soft: #F5F5F5;
+  --bg: #ffffff;
+  --accent: #FECD00;
+  --font-body: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-display: 'Maven Pro', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+
+  /* Element Plus 主题覆盖 → 橙红 */
+  --el-color-primary: #EF6440;
+  --el-color-primary-light-3: #f4876a;
+  --el-color-primary-light-5: #f7a592;
+  --el-color-primary-light-7: #f9c4b8;
+  --el-color-primary-light-8: #fbd3ca;
+  --el-color-primary-light-9: #fdeee9;
+  --el-color-primary-dark-2: #d8502f;
+  --el-border-radius-base: 2px;
+  --el-font-family: var(--font-body);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.25;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+
+/* ---------- 布局 ---------- */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 34px 24px 80px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 22px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 22px;
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .2px;
+}
+.section-head .more {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+  transition: color .2s, border-color .2s;
+}
+.section-head .more:hover { color: var(--brand); border-color: var(--brand); }
+
+/* 页面顶部浅灰标题条（模板内页风格） */
+.page-banner {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.page-banner-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 34px 24px;
+}
+.page-banner h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.page-banner .crumb {
+  font-size: 13px;
+  color: var(--muted);
+}
+.page-banner .crumb a:hover { color: var(--brand); }
+.page-banner .crumb .sep { margin: 0 8px; color: #bbb; }
+
+/* ---------- 通用按钮（模板 cus-btn 风格） ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s;
+  white-space: nowrap;
+}
+.btn-brand { background: var(--brand); color: #fff; }
+.btn-brand:hover { background: var(--brand-dark); color: #fff; }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: var(--brand); color: #fff; }
+.btn-ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: #fff; }
+.btn-sm { height: 38px; padding: 0 18px; font-size: 13px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- 通用卡片 ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 56px 0;
+  font-size: 14px;
+}
+
+.price { color: var(--ink); font-weight: 600; }
+.price-old { color: var(--muted); text-decoration: line-through; font-size: 12px; margin-left: 8px; font-weight: 400; }
+.muted { color: var(--muted); }
+
+/* ---------- 商品网格 & 商品卡（模板 product-block 换皮） ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 22px;
+}
+@media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } }
+
+.p-card { display: block; background: #fff; }
+
+.p-card .p-img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--soft);
+}
+.p-card .p-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .55s ease;
+}
+.p-card:hover .p-img img { transform: scale(1.06); }
+
+.p-card .p-sale {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: .4px;
+  z-index: 2;
+}
+.p-card .p-cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 1px;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform .3s ease, opacity .3s ease, background .2s;
+  z-index: 2;
+  cursor: pointer;
+}
+.p-card:hover .p-cta { transform: none; opacity: 1; }
+.p-card .p-cta:hover { background: var(--brand); }
+
+.p-card .p-body { padding: 14px 2px 0; }
+.p-card .p-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-card .p-name:hover { color: var(--brand); }
+.p-card .p-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.p-card .p-price-row .now {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+.p-card .p-price-row .old {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.p-card .p-cat {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-card .p-stars {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+.p-card .p-stars .off { color: #d9d9d9; }
+
+/* ---------- 表单控件细节 ---------- */
+.el-button--primary { --el-button-hover-bg-color: var(--brand-dark); }
+.el-pagination { --el-pagination-hover-color: var(--brand); }
+
+.field-input {
+  height: 40px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 2px;
+  padding: 0 12px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s;
+}
+.field-input:focus { border-color: var(--ink); }
+select.field-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%230F0F0F' stroke-width='1.4' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+/* 一键试穿弹窗外框 */
+.el-dialog.tryon-dialog { padding: 22px 26px 22px; border-radius: 2px; }
+.el-dialog.tryon-dialog .el-dialog__header { display: none; }
+.el-dialog.tryon-dialog .el-dialog__body { padding: 0; }

@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: shop2
+  # 本地私有配置（不入库）：复制 config/application-local.yml.example 为 config/application-local.yml 填入真实密钥
+  config:
+    import: optional:file:./config/application-local.yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/shop2_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  jwt:
+    secret: shop2-mall-jwt-secret-key-2026-please-change-in-production-32bytes
+    expire-hours: 24
+  # 一键试穿（阿里云 Aidge AiTryOn 接入位；当前 provider=mock，不发起真实调用）
+  tryon:
+    provider: mock                 # mock | aliyun_aidge
+    upload-dir: uploads/tryon      # 本地图片存储目录（相对启动目录；上线建议换 OSS）
+    public-base-url: http://localhost:8080
+    daily-limit: 20                # 每用户每日试穿次数上限（控制成本）
+    expire-days: 7                 # 源图/结果图保留天数（到期清理）
+    aliyun:
+      access-key-id: ""            # 用环境变量或本地配置注入，勿提交真实密钥
+      access-key-secret: ""
+      endpoint: aidge.cn-beijing.aliyuncs.com
+      region-id: cn-beijing
+  # AI 问答（导购/客服）
+  ai:
+    provider: openai_compat        # mock | openai_compat（OpenAI 兼容：DeepSeek / 通义 / 豆包均可）
+    model: qwen-plus               # 通义千问-Plus（阿里云百炼）
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api-key: ${APP_AI_API_KEY:}    # 真实 Key 放环境变量或 config/application-local.yml（已 gitignore），不要提交仓库
+    temperature: 0.4
+    max-tokens: 512
+    history-turns: 6               # 带入 prompt 的历史轮数
+    daily-limit: 20                # 每用户每日提问次数上限
+    max-input-chars: 500           # 单条提问长度上限
+    top-products: 6                # 注入 prompt 的候选商品数上限

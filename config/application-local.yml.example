@@ -1,0 +1,12 @@
+# 复制本文件为 config/application-local.yml 并填入真实值（application-local.yml 已被 .gitignore 忽略）。
+# 也可以改用环境变量：APP_AI_API_KEY / DB_USERNAME / DB_PASSWORD。
+app:
+  ai:
+    # 阿里云百炼（通义千问）API Key，控制台：https://bailian.console.aliyun.com/
+    api-key: "sk-你的百炼Key"
+
+# 如数据库不是默认的 root / 123456，在这里覆盖：
+# spring:
+#   datasource:
+#     username: root
+#     password: "你的数据库密码"

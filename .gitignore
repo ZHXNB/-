@@ -1,0 +1,22 @@
+# build / deps
+target/
+frontend/node_modules/
+frontend/dist/
+
+# runtime
+uploads/
+*.log
+
+# IDE
+.idea/
+*.iml
+
+# secrets / local overrides
+config/application-local.yml
+.env
+.env.*
+!.env.example
+
+# python / misc
+__pycache__/
+*.pyc
