@@ -278,3 +278,5 @@ python3 scripts/review_smoke_test.py   # 商品评价 41 项
 5. **库存防超卖**：`UPDATE product_skus SET stock = stock - #{qty}, version = version + 1 WHERE id = #{id} AND stock >= #{qty}`。
 6. **IDEA 依赖全是红字**：项目根目录已生成 `shop2.iml`（`JAVA_MODULE` + 全部 90 个依赖 jar），`.idea/misc.xml` 输出目录指向 `target/classes`。若 IDEA 未识别，`文件 → 关闭项目` 后重新打开即可。
 7. **未实现（预留）**：下单 / 支付流程与订单表（`orders` / `order_items` 已在 schema 中预留）；SKU 后台维护页（当前可用 SQL 维护）。
+#   -  
+ 
